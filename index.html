@@ -1,4 +1,27 @@
+<!-- index.html -->
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Archive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📁 Simple Archive</h1>
+
+    <div class="form">
+      <input type="text" id="title" placeholder="✨ Title">
+      <textarea id="content" placeholder="Write something cute..."></textarea>
+      <button onclick="addItem()">➕ Add</button>
+    </div>
+
+    <h2>💖 Archive</h2>
+    <div id="archive"></div>
+  </div>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem('archive')) || [];
 
     function render() {
       const archive = document.getElementById('archive');
@@ -8,7 +31,7 @@
           <div class="item">
             <h3>${item.title}</h3>
             <p>${item.content}</p>
-            <button onclick="deleteItem(${index})">Delete</button>
+            <button onclick="deleteItem(${index})">🗑 Delete</button>
           </div>
         `;
       });
@@ -17,7 +40,7 @@
     function addItem() {
       const title = document.getElementById('title').value;
       const content = document.getElementById('content').value;
-      if (!title || !content) return alert('Fill all fields');
+      if (!title || !content) return alert('Fill all fields 💢');
 
       data.push({ title, content });
       localStorage.setItem('archive', JSON.stringify(data));
@@ -34,3 +57,95 @@
   </script>
 </body>
 </html>
+
+
+/* ================= styles.css ================= */
+body {
+  font-family: 'Comic Sans MS', 'Poppins', cursive;
+  background: linear-gradient(135deg, #ffd6e0, #e0c3fc);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  background: #ffffffcc;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, textarea {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 2px solid #ffc0cb;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff69b4;
+}
+
+button {
+  background: #ff9ecb;
+  border: none;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff6fa5;
+  transform: scale(1.05);
+}
+
+.item {
+  background: #fff0f6;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.item h3 {
+  margin: 0;
+}
+
+.item button {
+  margin-top: 8px;
+  background: #ffb3c6;
+}
+
+/* ================= GITHUB UPDATE GUIDE =================
+
+IMPORTANT:
+You now need TWO files:
+
+1. index.html
+2. styles.css
+
+Upload BOTH to GitHub (same repo)
+
+Steps:
+- Go to your repo
+- Click "Add file" → "Upload files"
+- Upload index.html AND styles.css
+- Commit changes
+
+GitHub Pages will automatically apply the CSS 🎀
+
+======================================================== */
